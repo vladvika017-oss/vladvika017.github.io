@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6e9ecb">
+  <title>Brickworld — Work in Progress</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #333;
+      --blue: #6e9ecb;
+      --deep-blue: #315d82;
+      --paper: #f4f4f4;
+      --line: #c8c8c8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #d7e5ef;
+      font: 14px Verdana, Arial, sans-serif;
+    }
+
+    .topbar {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px max(5vw, 18px);
+      color: white;
+      background: linear-gradient(#79a8d1, #5488b6);
+      border-bottom: 3px solid #3e6e98;
+      box-shadow: 0 2px 5px #36536b66;
+    }
+
+    .brand {
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: -1px;
+      text-decoration: none;
+      text-shadow: 1px 2px 0 #315d82;
+    }
+
+    .nav { display: flex; flex-wrap: wrap; gap: 18px; }
+    .nav a { color: white; font-weight: bold; text-decoration: none; }
+    .nav a:hover { text-decoration: underline; }
+
+    .hero {
+      position: relative;
+      min-height: 330px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding: 42px 20px 82px;
+      text-align: center;
+      background: linear-gradient(#a9d8f2 0 68%, #73b95a 68% 100%);
+    }
+
+    .cloud {
+      position: absolute;
+      width: 105px;
+      height: 28px;
+      border-radius: 30px;
+      background: #fff;
+      opacity: .9;
+      box-shadow: 24px -11px 0 5px #fff, 49px 0 0 -2px #fff;
+    }
+    .cloud.one { top: 62px; left: 12%; }
+    .cloud.two { top: 112px; right: 15%; transform: scale(.75); }
+
+    .hero-content { position: relative; z-index: 1; }
+    h1 {
+      margin: 0 0 12px;
+      color: white;
+      font-size: clamp(36px, 7vw, 62px);
+      text-shadow: 3px 4px 0 #476f8e, 0 2px 8px #315d8266;
+    }
+    .tagline {
+      display: inline-block;
+      margin: 0;
+      padding: 10px 16px;
+      color: #333;
+      background: #fff;
+      border: 2px solid #ddd;
+      border-radius: 3px;
+      box-shadow: 0 3px 0 #999;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .bricks {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 27px;
+      opacity: .25;
+      background: repeating-linear-gradient(90deg, transparent 0 79px, #3e783d 80px 82px),
+                  repeating-linear-gradient(0deg, transparent 0 12px, #3e783d 13px 15px);
+    }
+
+    main { width: min(900px, calc(100% - 32px)); margin: -30px auto 50px; position: relative; }
+    .panel {
+      padding: 22px;
+      background: var(--paper);
+      border: 1px solid #bbb;
+      border-radius: 4px;
+      box-shadow: 0 3px 8px #34495e35;
+    }
+    .panel h2 {
+      margin: -22px -22px 18px;
+      padding: 12px 18px;
+      color: white;
+      background: linear-gradient(#8db6d8, #6797bf);
+      border-bottom: 1px solid #4d789d;
+      font-size: 17px;
+    }
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+    }
+    .status-icon {
+      flex: 0 0 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: #f0ad4e;
+      border: 2px solid #d48e2e;
+      border-radius: 4px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .status strong { display: block; margin-bottom: 5px; font-size: 16px; }
+    .status p { margin: 0; line-height: 1.5; }
+    footer { padding: 0 16px 24px; color: #52616d; text-align: center; font-size: 12px; }
+
+    @media (max-width: 520px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .nav { gap: 12px; }
+      .hero { min-height: 300px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">Brickworld</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#status">About</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <span class="cloud one" aria-hidden="true"></span>
+    <span class="cloud two" aria-hidden="true"></span>
+    <div class="hero-content">
+      <h1>Welcome!</h1>
+      <p class="tagline">A blocky world is on its way.</p>
+    </div>
+    <div class="bricks" aria-hidden="true"></div>
+  </section>
+
+  <main>
+    <section class="panel" id="status">
+      <h2>Project status</h2>
+      <div class="status">
+        <div class="status-icon" aria-hidden="true">!</div>
+        <div>
+          <strong>Work in progress</strong>
+          <p>We’re building something fun. Check back soon for more updates!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Thanks for stopping by!</footer>
+</body>
+</html>
